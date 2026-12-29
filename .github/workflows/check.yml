@@ -1,0 +1,26 @@
+name: Check page
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify index.html
+        run: |
+          test -s index.html
+          grep -q '<!DOCTYPE html>' index.html
+          grep -q '</html>' index.html
+          grep -q 'id="goldBtn"' index.html
+          grep -q 'id="resetBtn"' index.html
+          echo "index.html looks complete"

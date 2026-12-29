@@ -1,0 +1,25 @@
+# 系统和编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# 密钥、密码和本地配置 —— 永远不要提交
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+secrets*.json
+credentials*.json
+*.secret
+id_rsa*
+id_ed25519*
+
+# 依赖与构建产物
+node_modules/
+dist/
+build/
+*.log
